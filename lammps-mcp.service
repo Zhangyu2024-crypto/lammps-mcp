@@ -1,0 +1,19 @@
+[Unit]
+Description=LAMMPS Documentation MCP Server
+
+[Service]
+Type=simple
+WorkingDirectory=/home/hm/lammps-mcp
+ExecStart=/usr/bin/npx tsx src/index.ts
+Environment=PORT=3000
+Environment=API_KEY=0506fd257eab28ff530741cd12e1312fd6d36e13047513daec7f79880dee7a02
+Environment=ALLOWED_IPS=86.127.231.117,127.0.0.1,::1
+Environment=EMBEDDING_API_URL=https://api.linkapi.ai/v1/embeddings
+Environment=EMBEDDING_API_KEY=sk-f0giygYqcLFg7FL47oqxSvliHsxRc9psv989Rh8YcAp8yOdA
+Environment=EMBEDDING_MODEL=qwen3-embedding-8b
+Environment=ADMIN_PASSWORD=wysqh520hm..
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
